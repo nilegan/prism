@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRISM SMP — заявка на вайтлист</title>
+<meta name="description" content="Модовый survival-сервер. Оставь заявку на вайтлист: версия, загрузчик и моды, которые ты хочешь видеть.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ambient shimmering background -->
+  <div class="aurora" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <span class="blob blob-4"></span>
+    <div class="grain"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <main class="page">
+
+    <header class="hero">
+      <p class="eyebrow">Модовый survival · заявка на вайтлист</p>
+      <h1 class="title" data-text="PRISM SMP">PRISM SMP</h1>
+      <p class="subtitle">Расскажи, на какой версии хочешь играть и какие моды хочешь увидеть на сервере — мы разберём заявки и соберём сборку под игроков.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="form-heading">
+      <form id="whitelist-form" novalidate>
+
+        <div class="panel-head">
+          <h2 id="form-heading">Заявка на вайтлист</h2>
+          <span class="panel-head-mark">001</span>
+        </div>
+
+        <div class="field">
+          <label for="nickname">Ник в Minecraft</label>
+          <input
+            type="text"
+            id="nickname"
+            name="nickname"
+            placeholder="Например, Steve_1337"
+            maxlength="16"
+            autocomplete="off"
+            required
+          >
+          <span class="hint" id="nickname-hint">3–16 символов: латиница, цифры, «_»</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="version">Версия игры</label>
+            <select id="version" name="version" required>
+              <option value="" disabled selected>Выбери версию</option>
+              <option value="Не принципиально">Не принципиально</option>
+              <optgroup label="26.x">
+                <option value="26.2">26.2</option>
+                <option value="26.1.2">26.1.2</option>
+                <option value="26.1.1">26.1.1</option>
+                <option value="26.1">26.1</option>
+              </optgroup>
+              <optgroup label="1.21.x">
+                <option value="1.21.11">1.21.11</option>
+                <option value="1.21.10">1.21.10</option>
+                <option value="1.21.9">1.21.9</option>
+                <option value="1.21.8">1.21.8</option>
+                <option value="1.21.7">1.21.7</option>
+                <option value="1.21.6">1.21.6</option>
+                <option value="1.21.5">1.21.5</option>
+                <option value="1.21.4">1.21.4</option>
+                <option value="1.21.3">1.21.3</option>
+                <option value="1.21.2">1.21.2</option>
+                <option value="1.21.1">1.21.1</option>
+                <option value="1.21">1.21</option>
+              </optgroup>
+              <optgroup label="1.20.x">
+                <option value="1.20.6">1.20.6</option>
+                <option value="1.20.5">1.20.5</option>
+                <option value="1.20.4">1.20.4</option>
+                <option value="1.20.3">1.20.3</option>
+                <option value="1.20.2">1.20.2</option>
+                <option value="1.20.1">1.20.1</option>
+                <option value="1.20">1.20</option>
+              </optgroup>
+              <optgroup label="1.19.x">
+                <option value="1.19.4">1.19.4</option>
+                <option value="1.19.3">1.19.3</option>
+                <option value="1.19.2">1.19.2</option>
+                <option value="1.19.1">1.19.1</option>
+                <option value="1.19">1.19</option>
+              </optgroup>
+              <optgroup label="1.18.x">
+                <option value="1.18.2">1.18.2</option>
+                <option value="1.18.1">1.18.1</option>
+                <option value="1.18">1.18</option>
+              </optgroup>
+              <optgroup label="1.17.x">
+                <option value="1.17.1">1.17.1</option>
+                <option value="1.17">1.17</option>
+              </optgroup>
+              <optgroup label="1.16.x">
+                <option value="1.16.5">1.16.5</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Загрузчик модов</label>
+            <div class="segmented" id="loader-group" role="radiogroup" aria-label="Загрузчик модов">
+              <button type="button" class="segmented-btn" data-value="Forge" role="radio" aria-checked="false">Forge</button>
+              <button type="button" class="segmented-btn" data-value="NeoForge" role="radio" aria-checked="false">NeoForge</button>
+              <button type="button" class="segmented-btn" data-value="Не принципиально" role="radio" aria-checked="false">Не принципиально</button>
+            </div>
+            <input type="hidden" id="loader" name="loader" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label>Моды / модпаки, которые хочешь видеть</label>
+            <span class="hint">до 3 штук</span>
+          </div>
+
+          <div id="mods-list" class="mods-list">
+            <div class="mod-row">
+              <span class="mod-index">1</span>
+              <input type="text" class="mod-input" name="mod1" placeholder="Название мода или модпака" maxlength="80">
+              <div class="type-toggle" role="radiogroup" aria-label="Тип: мод или модпак">
+                <button type="button" class="type-btn" data-value="Мод" role="radio" aria-checked="true">Мод</button>
+                <button type="button" class="type-btn" data-value="Модпак" role="radio" aria-checked="false">Модпак</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="add-mod" class="add-mod-btn">+ добавить ещё мод</button>
+        </div>
+
+        <div class="field">
+          <label for="comment">Комментарий <span class="optional">— необязательно</span></label>
+          <textarea
+            id="comment"
+            name="comment"
+            rows="3"
+            maxlength="500"
+            placeholder="Почему именно эти моды, какой стиль игры интересен и т.д."
+          ></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          <span>Отправить заявку</span>
+        </button>
+
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <p>PRISM SMP</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
